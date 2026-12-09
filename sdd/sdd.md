@@ -2,13 +2,13 @@
 
 Для приложения «WeatherDesk» (десктопное приложение прогноза погоды)
 
-Версия 0.4
+Версия 0.5
 
 Подготовил Бавбель С.Л., гр. 450501
 
 БГУИР, кафедра электронных вычислительных машин
 
-02.12.2026
+09.12.2026
 
 ## Оглавление
 
@@ -50,6 +50,7 @@
 | С.Л. Бавбель | 12.11.2026 | Добавлено приложение D (системные требования с приоритетами 10–50); по итогам первого раунда обсуждения изменены приоритеты, кэш, избранное и клавиатура перенесены в версию 1.1, ADR-0003 принят | 0.2 |
 | С.Л. Бавбель | 01.12.2026 | По итогам второго раунда: добавлены дополнительные показатели и тёмная тема (SYS-FUNC-015, SYS-FUNC-018), обновлены представления 003, 007, 011, 018 и приложения A, C, D | 0.3 |
 | С.Л. Бавбель | 02.12.2026 | Добавлены UML-диаграммы динамического поведения (варианты использования, активности, состояний, последовательности), представления 019 и 020, приложение E, ссылки на глоссарий, дополнительные спецификации и модель вариантов использования, ADR-0006 | 0.4 |
+| С.Л. Бавбель | 09.12.2026 | Добавлены UML-диаграммы статической структуры: классов (021, 022), компонентов (023), развёртывания (024); ADR-0007; обновлены 1.5, 2.2.2, 2.2.3, 2.2.14 и приложение F | 0.5 |
 
 ---
 
@@ -103,12 +104,12 @@ SDD отвечает на вопрос, **как** будет реализова
 | 6 | Met Norway: Locationforecast API | Нормативная | https://api.met.no/weatherapi/locationforecast/2.0/documentation |
 | 7 | Графические модели SysML v2 из SRS | Справочная | `diagrams/` |
 | 8 | Модель вариантов использования и описания прецедентов | Нормативная | [`../uml/use-cases.md`](../uml/use-cases.md) |
-| 9 | Глоссарий проекта | Справочная | [`../glossary.md`](../glossary.md) |
-| 10 | Дополнительные спецификации | Нормативная | [`../supplementary-spec.md`](../supplementary-spec.md) |
+| 9 | Глоссарий проекта | Справочная | [`../uml/glossary.md`](../uml/glossary.md) |
+| 10 | Дополнительные спецификации | Нормативная | [`../uml/supplementary-spec.md`](../uml/supplementary-spec.md) |
 
 ### 1.5 Обзор документа {#15-document-overview}
 
-Раздел 2 определяет стейкхолдеров и выбранные точки зрения. Раздел 3 содержит проектные представления с идентификаторами вида `001-context`; у каждого указаны точка зрения, представление (диаграмма или текст) и связанные требования SRS и решения. В разделе 4 перечислены архитектурные решения со ссылками на полные ADR. Раздел 5 содержит трассировку «требование → представление» (приложение A), замечания к SRS (приложение B), точки расширения (приложение C) и системные требования с приоритетами 10–50 (приложение D). Диаграммы структуры записаны в нотации Mermaid и отображаются на GitHub; диаграммы динамического поведения (варианты использования, активности, состояний, последовательности) выполнены в draw.io и подключены как изображения (ADR-0006). Изменения фиксируются в истории изменений.
+Раздел 2 определяет стейкхолдеров и выбранные точки зрения. Раздел 3 содержит проектные представления с идентификаторами вида `001-context`; у каждого указаны точка зрения, представление (диаграмма или текст) и связанные требования SRS и решения. В разделе 4 перечислены архитектурные решения со ссылками на полные ADR. Раздел 5 содержит трассировку «требование → представление» (приложение A), замечания к SRS (приложение B), точки расширения (приложение C), системные требования с приоритетами 10–50 (приложение D), трассировку прецедентов (приложение E) и трассировку статических представлений (приложение F). Диаграммы структуры записаны в нотации Mermaid и отображаются на GitHub; диаграммы динамического поведения (варианты использования, активности, состояний, последовательности) выполнены в draw.io (ADR-0006), статической структуры (классы, компоненты, развёртывание) -- в draw.io с экспортом PDF (ADR-0007). Изменения фиксируются в истории изменений.
 
 ---
 
@@ -137,11 +138,11 @@ SDD отвечает на вопрос, **как** будет реализова
 
 #### 2.2.2 Композиция {#222-composition}
 
-Описывает деление на слои и компоненты и места интеграции внешних компонентов. Адресует модульность и замену источника данных (REQ-MAINT-001, REQ-MAINT-003). Применено в **002-composition**.
+Описывает деление на слои и компоненты и места интеграции внешних компонентов. Адресует модульность и замену источника данных (REQ-MAINT-001, REQ-MAINT-003). Применено в **002-composition** и **023-component-overview**.
 
 #### 2.2.3 Логическое представление {#223-logical}
 
-Фиксирует доменные типы (город, снимок прогноза, точки часового и дневного прогноза) и интерфейсы слоя Application. Применено в **003-logical**.
+Фиксирует доменные типы (город, снимок прогноза, точки часового и дневного прогноза) и интерфейсы слоя Application. Применено в **003-logical**, **021-class-domain** и **022-class-services**.
 
 #### 2.2.4 Физическое представление {#224-physical}
 
@@ -185,7 +186,7 @@ SDD отвечает на вопрос, **как** будет реализова
 
 #### 2.2.14 Развёртывание {#2214-deployment}
 
-Описывает, как приложение поставляется и где хранит данные на компьютере пользователя. Применено в **016-deployment**.
+Описывает, как приложение поставляется и где хранит данные на компьютере пользователя. Применено в **016-deployment** и **024-deployment-overview**.
 
 #### 2.2.15 Ресурсы {#2215-resources}
 
@@ -525,9 +526,9 @@ public sealed class WeatherService
 - **Viewpoint**: Взаимодействие
 - **Representation**:
 
-![Диаграмма последовательности: загрузка прогноза](../uml/img/sequence-load-forecast.png)
+![Диаграмма последовательности: загрузка прогноза](../uml/sequence-load-forecast.png)
 
-Исходник (draw.io): [sequence-load-forecast.drawio](../uml/src/sequence-load-forecast.drawio).
+Исходник (draw.io): [sequence-load-forecast.drawio](../uml/sequence-load-forecast.drawio).
 
 Диаграмма показывает сценарий UC-02 (с включением UC-03 и расширением UC-12). Действие Пользователя входит в диаграмму через точку входа (gate) и вызывает `MainViewModel.SelectCity`; ViewModel отменяет прежний запрос и синхронно вызывает `WeatherService.LoadAsync`, а тот — `AggregatingWeatherProvider.GetForecastAsync`. Агрегатор создаёт объект `:Timeout` (сообщение `«create»`) и в фрагменте `par` асинхронно опрашивает клиентов Open-Meteo (best match и ECMWF) и Met Norway; на ответ каждого источника действует ограничение длительности `{≤ 10 с}`. После опроса агрегатор уничтожает `:Timeout` (`Dispose`, событие уничтожения), усредняет результаты (самосообщение `Aggregate`) и возвращает снимок. Фрагмент `alt` разделяет успешный показ прогноза и случай «нет ответа», который вынесен в отдельный сценарий (`ref` «Показать кэш или ошибку», UC-12). Результат возвращается через точку выхода (gate).
 
@@ -632,9 +633,9 @@ Aggregate(results):                      // results: список (источн�
 - **Viewpoint**: Динамика состояний
 - **Representation**:
 
-![Диаграмма состояний экрана прогноза](../uml/img/state-weather-screen.png)
+![Диаграмма состояний экрана прогноза](../uml/state-weather-screen.png)
 
-Исходник (draw.io): [state-weather-screen.drawio](../uml/src/state-weather-screen.drawio).
+Исходник (draw.io): [state-weather-screen.drawio](../uml/state-weather-screen.drawio).
 
 Диаграмма описывает жизненный цикл экрана прогноза. После запуска экран входит в состояние `Loading` (действие входа: отменить прежний запрос и показать индикатор). По результату загрузки экран переходит в одно из подсостояний составного состояния «Показ данных» (`Ready` при ответе трёх источников, `ReadyPartial` при ответе одного или двух, `OfflineCached` при наличии актуального кэша, версия 1.1) либо в составное состояние «Ошибка» (`OfflineEmpty` — нет сети и кэша, `ServiceError` — ошибка сервиса). Из любого подсостояния «Показ данных» один и тот же переход (выбор города, обновление, таймер 30 минут) возвращает экран в `Loading`; из «Ошибки» возвращает «Повторить» или выбор города. Поиск без результатов переводит экран в `CityNotFound`; изменение ввода возвращает его в последнее активное подсостояние «Показ данных» через псевдосостояние истории `H`. Закрытие окна завершает автомат из любого состояния.
 
@@ -744,13 +745,13 @@ flowchart LR
 - **Viewpoint**: Контекст
 - **Representation**:
 
-![Диаграмма вариантов использования](../uml/img/usecase-overview.png)
+![Диаграмма вариантов использования](../uml/usecase-overview.png)
 
-Исходник (draw.io): [usecase-overview.drawio](../uml/src/usecase-overview.drawio).
+Исходник (draw.io): [usecase-overview.drawio](../uml/usecase-overview.drawio).
 
 Актёры: Пользователь, Таймер (время), Погодные сервисы и Сервис геокодинга (внешние системы). Модель содержит 13 прецедентов (UC-01 … UC-13); UC-13 и часть UC-12, связанная с кэшем, запланированы на версию 1.1. Прецедент UC-03 «Получить и объединить данные источников» включается в UC-02, UC-04 и UC-05; UC-09 расширяет UC-08, UC-12 расширяет UC-03. Описания актёров и прецедентов (пояснение, предусловия, основной, альтернативные потоки и потоки ошибок, постусловия) приведены в [use-cases.md](../uml/use-cases.md).
 
-- **More Information**: реализует REQ-FUNC-001 … REQ-FUNC-018, REQ-INT-005, REQ-INT-007, REQ-INT-008; системные требования SYS-FUNC-002 … SYS-FUNC-020; решение ADR-0006; термины — [глоссарий](../glossary.md).
+- **More Information**: реализует REQ-FUNC-001 … REQ-FUNC-018, REQ-INT-005, REQ-INT-007, REQ-INT-008; системные требования SYS-FUNC-002 … SYS-FUNC-020; решение ADR-0006; термины — [глоссарий](../uml/glossary.md).
 
 ### 020-activity-load-forecast — Загрузка прогноза (активность)
 
@@ -759,13 +760,73 @@ flowchart LR
 - **Viewpoint**: Алгоритм
 - **Representation**:
 
-![Диаграмма активности: загрузка прогноза](../uml/img/activity-load-forecast.png)
+![Диаграмма активности: загрузка прогноза](../uml/activity-load-forecast.png)
 
-Исходник (draw.io): [activity-load-forecast.drawio](../uml/src/activity-load-forecast.drawio).
+Исходник (draw.io): [activity-load-forecast.drawio](../uml/activity-load-forecast.drawio).
 
 Диаграмма детализирует поток событий UC-02, UC-03 и UC-12. После выбора города система отменяет прежний запрос и показывает индикатор загрузки, затем развилка запускает три параллельных запроса (Open-Meteo, ECMWF, Met Norway), каждый с тайм-аутом 10 секунд; соединение ждёт все ветви. Узел решения «Ответил хотя бы один источник?» разделяет успешный сценарий (приведение к единому виду и усреднение, узел решения о числе ответивших, показ прогноза, сохранение города) и сценарий сбоя (кэш не старше 24 часов, версия 1.1, либо сообщение и кнопка «Повторить»). Примечания фиксируют отбрасывание устаревшего результата и тайм-аут.
 
 - **More Information**: реализует REQ-FUNC-002, REQ-FUNC-017, REQ-REL-004, REQ-PERF-002, REQ-INT-005; алгоритм усреднения — представление 011; решение ADR-0006.
+
+### 021-class-domain — Доменная модель классов
+
+- **ID**: 021-class-domain
+- **Title**: Диаграмма классов: доменная модель
+- **Viewpoint**: Логическое представление
+- **Representation**:
+
+![Диаграмма классов: доменная модель](../uml/class-domain.png)
+
+Исходник (draw.io): [class-domain.drawio](../uml/class-domain.drawio); PDF для печати: [class-domain.pdf](../uml/class-domain.pdf).
+
+Диаграмма показывает доменные типы слоя Application и их связи. `City`, `WeatherSnapshot`, `CurrentWeather`, `HourlyPoint`, `DailyPoint`, `SourceSummary`, `SourceStatus` и `LoadResult` -- неизменяемые записи (`record`), `LoadStatus` -- перечисление состояний загрузки. `WeatherSnapshot` композицией владеет текущей погодой, часовыми и дневными точками и сводкой источников; `SourceSummary` композицией владеет статусами источников. Кратности отражают контракт: 168 часовых точек, 7 дневных точек, до трёх статусов. Поля, которые могут отсутствовать, объявлены как `double?`/`int?`; в интерфейсе вместо них показывается «—» (REQ-REL-002). Связь `LoadResult` → `WeatherSnapshot` имеет кратность `0..1`, потому что при ошибке снимка нет.
+
+- **More Information**: представление 003-logical; REQ-FUNC-006 … REQ-FUNC-010, REQ-REL-002, REQ-MAINT-001; решение ADR-0007.
+
+### 022-class-services — Классы сервисов и интерфейсы
+
+- **ID**: 022-class-services
+- **Title**: Диаграмма классов: сервисы, интерфейсы и инфраструктура
+- **Viewpoint**: Логическое представление
+- **Representation**:
+
+![Диаграмма классов: сервисы и интерфейсы](../uml/class-services.png)
+
+Исходник (draw.io): [class-services.drawio](../uml/class-services.drawio); PDF для печати: [class-services.pdf](../uml/class-services.pdf).
+
+Диаграмма показывает классы трёх слоёв и их зависимости. Слой Presentation образуют `MainWindow`, `MainViewModel` и `SearchViewModel`; слой Application -- `WeatherService`, `AggregatingWeatherProvider`, `CacheService`, `SettingsService`, `RequestBudget`, `WeatherCodeMapper`, `UnitConverter` и интерфейсы `IWeatherProvider`, `ICityProvider`, `IStorage`; слой Infrastructure -- клиенты `OpenMeteoClient`, `MetNoClient`, `GeocodingClient` и `JsonFileStorage`. Реализация интерфейсов показана пунктирной линией с полым треугольником, зависимость -- пунктирной стрелкой, композиция провайдеров в агрегаторе -- закрашенным ромбом с кратностью `1..*`. Операции классов взяты из сообщений диаграммы последовательности 009: `WeatherService.LoadAsync`, `AggregatingWeatherProvider.GetForecastAsync`, `ICityProvider.SearchAsync`, `IStorage.ReadAsync`/`WriteAsync`. ViewModel не ссылается на типы Infrastructure: зависимости задаются интерфейсами и внедряются в composition root.
+
+- **More Information**: представления 002-composition, 008-interface, 009-interaction-load, 014-concurrency; REQ-MAINT-001, REQ-MAINT-003, REQ-PERF-002, REQ-REL-003; решения ADR-0001, ADR-0002, ADR-0004, ADR-0007.
+
+### 023-component-overview — Компоненты приложения
+
+- **ID**: 023-component-overview
+- **Title**: Диаграмма компонентов WeatherDesk
+- **Viewpoint**: Композиция
+- **Representation**:
+
+![Диаграмма компонентов](../uml/component-overview.png)
+
+Исходник (draw.io): [component-overview.drawio](../uml/component-overview.drawio); PDF для печати: [component-overview.pdf](../uml/component-overview.pdf).
+
+Диаграмма показывает три подсистемы с внутренней структурой и их связи через Provided/Required Interface. `WeatherDesk.App` через порт `Forecast` требует `WeatherService`, а через порт `Search` использует `ICityProvider`; внутри подсистемы `MainViewModel` и `SearchViewModel` соединены с портами делегированием. `WeatherDesk.Application` содержит `WeatherService`, `AggregatingWeatherProvider`, `CacheService`, `SettingsService`; остальные классы слоя (`RequestBudget`, `WeatherCodeMapper`, `UnitConverter`) показаны на 022. Агрегатор использует `IWeatherProvider`, `CacheService` и `SettingsService` используют `IStorage`. `WeatherDesk.Infrastructure` реализует `IWeatherProvider` (клиенты `OpenMeteoClient`, `MetNoClient`), `ICityProvider` (`GeocodingClient`) и `IStorage` (`JsonFileStorage`). Предоставляемые интерфейсы показаны кружком, требуемые -- полукругом, связи внутри подсистемы -- делегированием, связи между подсистемами -- сборкой ball-and-socket. Зависимость `WeatherDesk.App` от `WeatherDesk.Infrastructure` по `ICityProvider` показана пунктирной стрелкой. Внешние API и файловая система вынесены в представление 024.
+
+- **More Information**: представления 002-composition, 006-dependency; REQ-MAINT-001, REQ-MAINT-003, REQ-INT-007, REQ-INT-009, REQ-SEC-001; решения ADR-0002, ADR-0004, ADR-0007.
+
+### 024-deployment-overview — Развёртывание приложения
+
+- **ID**: 024-deployment-overview
+- **Title**: Диаграмма развёртывания WeatherDesk
+- **Viewpoint**: Развёртывание
+- **Representation**:
+
+![Диаграмма развёртывания](../uml/deployment-overview.png)
+
+Исходник (draw.io): [deployment-overview.drawio](../uml/deployment-overview.drawio); PDF для печати: [deployment-overview.pdf](../uml/deployment-overview.pdf).
+
+Диаграмма показывает размещение приложения на компьютере пользователя. Узел `«device» ПК пользователя` содержит среду выполнения `«executionEnvironment» .NET 8 Desktop Runtime` с артефактами `WeatherDesk.exe`, `WeatherDesk.*.dll` и ресурсами, а также файловую систему `«fileSystem» %AppData%/WeatherDesk` с `settings.json`, `cache.json` и `logs/app.log`. Внешние узлы `«server»` -- `api.open-meteo.com`, `geocoding-api.open-meteo.com`, `api.met.no`; каналы связи помечены `«HTTPS» 443`. Поставка выполняется командой `dotnet publish -c Release -r win-x64 --self-contained` и упаковывается в ZIP; установка и права администратора не требуются (REQ-INST-001). ECMWF запрашивается через хост `api.open-meteo.com`, поэтому одно обновление создаёт два запроса к этому узлу и один к `api.met.no`.
+
+- **More Information**: представления 004-physical, 016-deployment, 017-resources; REQ-INST-001, REQ-PORT-001, REQ-SEC-001, CON-4, CON-8; решения ADR-0001, ADR-0004, ADR-0007.
 
 ---
 
@@ -824,6 +885,15 @@ flowchart LR
 - **Options**: draw.io с хранением `.drawio` и экспортом PNG; PlantUML; Mermaid; Visio.
 - **Outcome**: Выбран вариант «draw.io», потому что он бесплатен, поддерживает всю нужную нотацию UML и хранит диаграммы в виде XML; диаграммы связаны цепочкой «прецедент → активность → состояния → последовательность».
 - **More Information**: [`adr/0006-uml-dynamic-modeling-drawio.md`](../adr/0006-uml-dynamic-modeling-drawio.md)
+
+---
+
+- **ID**: 007-uml-static-structure-drawio
+- **Title**: Моделирование статической структуры на UML в draw.io
+- **Context**: После динамической модели нужны классы, компоненты и развёртывание, согласованные с ADR-0001, ADR-0002, ADR-0004 и представлениями SDD.
+- **Options**: draw.io с экспортом PDF; PlantUML; Mermaid; Visio.
+- **Outcome**: Выбран вариант «draw.io», потому что он поддерживает все три типа диаграмм, хранит исходник в XML и экспортирует векторный PDF; диаграммы связаны с динамической моделью через операции, участников и состояния.
+- **More Information**: [`adr/0007-uml-static-structure-drawio.md`](../adr/0007-uml-static-structure-drawio.md)
 
 ---
 
@@ -952,3 +1022,19 @@ flowchart LR
 | UC-04, UC-05 Обновление | Загрузка прогноза | Показ данных → Loading | LoadForecast | REQ-FUNC-014, 015; SYS-FUNC-011 |
 | UC-12 Показать ошибку или данные из кэша | Загрузка прогноза (ветки «нет ответа») | Ошибка, OfflineCached | LoadForecast (`ref`) | REQ-INT-005, REQ-FUNC-017; SYS-FUNC-012, 019 |
 | UC-06 … UC-11, UC-13 | — (простые сценарии, описаны потоками событий) | — | — | REQ-FUNC-005 … 013; SYS-FUNC-007 … 010, 015 … 018, 020 |
+
+### Приложение F. Трассировка статических представлений
+
+| Требование / решение | Представления | Элементы диаграмм |
+|----------------------|---------------|-------------------|
+| REQ-FUNC-006 … REQ-FUNC-010, REQ-REL-002 | 021 | `WeatherSnapshot`, `CurrentWeather`, `HourlyPoint`, `DailyPoint` |
+| REQ-INT-009, REQ-REL-001 | 021, 022 | `SourceSummary`, `LoadResult`, `IStorage`, `CacheService` |
+| REQ-MAINT-001, REQ-MAINT-003 | 022, 023 | `WeatherService`, `IWeatherProvider`, слои Presentation/Application/Infrastructure |
+| REQ-PERF-002, REQ-REL-003 | 022 | `RequestBudget`, асинхронные операции клиентов |
+| REQ-FUNC-001, REQ-INT-008 | 022, 023 | `SearchViewModel`, `ICityProvider`, `GeocodingClient` |
+| REQ-INT-005, REQ-FUNC-017 | 021, 022 | `LoadStatus`, `LoadResult`, `MainViewModel.loadState` |
+| REQ-INST-001, REQ-PORT-001 | 024 | `«device»`, `«executionEnvironment»`, артефакты |
+| CON-4, CON-8, REQ-SEC-001 | 024 | внешние узлы и каналы `«HTTPS» 443` |
+| ADR-0002 | 022, 023 | композиция `providers: IWeatherProvider[]` |
+| ADR-0004 | 022, 024 | `JsonFileStorage`, `«fileSystem» %AppData%/WeatherDesk` |
+| ADR-0006, ADR-0007 | 021–024 | исходники `.drawio` и экспорт PDF |

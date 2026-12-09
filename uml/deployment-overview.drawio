@@ -1,0 +1,84 @@
+<mxfile host="Electron">
+  <diagram name="deployment-overview" id="d1">
+    <mxGraphModel dx="497" dy="648" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=13;fontStyle=1;" value="Развёртывание WeatherDesk на компьютере пользователя" vertex="1">
+          <mxGeometry height="28" width="800" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pc" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;spacingTop=8;fontFamily=Times New Roman;fontSize=13;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«device»&lt;/b&gt;&lt;br&gt;&lt;b&gt;ПК пользователя&lt;/b&gt;&lt;br&gt;Windows 10 (22H2) / 11, x64" vertex="1">
+          <mxGeometry height="600" width="620" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="env" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«executionEnvironment»&lt;/b&gt;&lt;br&gt;&lt;b&gt;.NET 8 Desktop Runtime&lt;/b&gt; (self-contained)" vertex="1">
+          <mxGeometry height="290" width="540" x="80" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="exe" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«artifact»&lt;/b&gt;&lt;br&gt;WeatherDesk.exe" vertex="1">
+          <mxGeometry height="95" width="220" x="110" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dll" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«artifact»&lt;/b&gt;&lt;br&gt;WeatherDesk.*.dll&lt;br&gt;Application, Infrastructure" vertex="1">
+          <mxGeometry height="95" width="220" x="370" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="res" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«artifact»&lt;/b&gt;&lt;br&gt;Иконки и ресурсы&lt;br&gt;10 PNG 192×192" vertex="1">
+          <mxGeometry height="70" width="220" x="110" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="fs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«fileSystem» %AppData%/WeatherDesk&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="540" x="80" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="settings" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="settings.json" vertex="1">
+          <mxGeometry height="60" width="150" x="110" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="cache.json" vertex="1">
+          <mxGeometry height="60" width="150" x="285" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="log" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="logs/app.log" vertex="1">
+          <mxGeometry height="60" width="140" x="460" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="om" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;spacingTop=8;fontFamily=Times New Roman;fontSize=13;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«server»&lt;/b&gt;&lt;br&gt;&lt;b&gt;api.open-meteo.com&lt;/b&gt;&lt;br&gt;Open-Meteo Forecast API" vertex="1">
+          <mxGeometry height="100" width="320" x="817" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="geo" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;spacingTop=8;fontFamily=Times New Roman;fontSize=13;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«server»&lt;/b&gt;&lt;br&gt;&lt;b&gt;geocoding-api.open-meteo.com&lt;/b&gt;&lt;br&gt;Open-Meteo Geocoding API" vertex="1">
+          <mxGeometry height="100" width="320" x="820" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="met" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;spacingTop=8;fontFamily=Times New Roman;fontSize=13;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;«server»&lt;/b&gt;&lt;br&gt;&lt;b&gt;api.met.no&lt;/b&gt;&lt;br&gt;Met Norway Locationforecast" vertex="1">
+          <mxGeometry height="100" width="320" x="820" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" edge="1" parent="1" source="exe" style="html=1;fontFamily=Times New Roman;fontSize=11;strokeColor=#000000;fontColor=#000000;rounded=0;edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.52;entryY=0;entryDx=0;entryDy=0;" target="fs" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360.8" y="247.53" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1l" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;" value="чтение / запись" vertex="1">
+          <mxGeometry height="22" width="130" x="361" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" edge="1" parent="1" source="pc" style="html=1;fontFamily=Times New Roman;fontSize=11;strokeColor=#000000;fontColor=#000000;rounded=0;edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="om" value="«HTTPS» 443">
+          <mxGeometry relative="1" x="0.3034" y="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="660" y="184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n3" edge="1" parent="1" source="pc" style="html=1;fontFamily=Times New Roman;fontSize=11;strokeColor=#000000;fontColor=#000000;rounded=0;edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="geo" value="«HTTPS» 443">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="314" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n4" edge="1" parent="1" source="pc" style="html=1;fontFamily=Times New Roman;fontSize=11;strokeColor=#000000;fontColor=#000000;rounded=0;edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=none;exitX=0.999;exitY=0.672;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;" target="met" value="«HTTPS» 443">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="659.38" y="445" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spec" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;" value="Поставка: dotnet publish -c Release -r win-x64 --self-contained; ZIP-архив; установка и права администратора не требуются (REQ-INST-001)." vertex="1">
+          <mxGeometry height="24" width="1100" x="40" y="670" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
